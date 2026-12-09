@@ -1906,6 +1906,105 @@
     ]
   },
   {
+    "remarks": "🇪🇪 Эстония HYSTERIA (Игровой No Torrent)",
+    "dns": {
+      "servers": [
+        "1.1.1.1",
+        "8.8.8.8"
+      ],
+      "queryStrategy": "UseIPv4"
+    },
+    "routing": {
+      "balancers": [
+        {
+          "tag": "Balancer",
+          "selector": [
+            "proxy-"
+          ],
+          "strategy": {
+            "type": "leastPing"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "inboundTag": [
+            "socks",
+            "http"
+          ],
+          "balancerTag": "Balancer"
+        }
+      ]
+    },
+    "burstObservatory": {
+      "subjectSelector": [
+        "proxy-"
+      ],
+      "pingConfig": {
+        "destination": "https://www.gstatic.com/generate_204",
+        "interval": "1m",
+        "sampling": 3,
+        "timeout": "5s"
+      }
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "port": 10818,
+        "listen": "127.0.0.1",
+        "protocol": "socks",
+        "settings": {
+          "udp": true,
+          "auth": "noauth"
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "settings": {
+          "address": "sten-play.routeon.pro",
+          "port": 443,
+          "version": 2
+        },
+        "protocol": "hysteria",
+        "streamSettings": {
+          "security": "tls",
+          "tlsSettings": {
+            "alpn": [
+              "h3"
+            ],
+            "fingerprint": "chrome",
+            "serverName": "sten-play.routeon.pro",
+            "enableSessionResumption": false
+          },
+          "hysteriaSettings": {
+            "auth": "b83c4874-1d97-4942-abc4-cae367c0bebf",
+            "version": 2
+          },
+          "finalmask": {
+            "quicParams": {
+              "debug": false,
+              "congestion": "bbr"
+            }
+          },
+          "network": "hysteria"
+        },
+        "tag": "proxy-1",
+        "remarks": "Эстония HYSTERIA (Игровой No Torrent) 1"
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole"
+      }
+    ]
+  },
+  {
     "remarks": "🇫🇮 Финляндия HYSTERIA (Игровой No Torrent)",
     "dns": {
       "servers": [
@@ -2005,7 +2104,7 @@
     ]
   },
   {
-    "remarks": "🇳🇴 Норвегия (No Torrent)",
+    "remarks": "🇪🇪 Эстония HYSTERIA (Игровой No Torrent)",
     "dns": {
       "servers": [
         "1.1.1.1",
@@ -2051,7 +2150,7 @@
     "inbounds": [
       {
         "tag": "socks",
-        "port": 10817,
+        "port": 10818,
         "listen": "127.0.0.1",
         "protocol": "socks",
         "settings": {
